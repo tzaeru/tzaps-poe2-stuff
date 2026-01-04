@@ -1,0 +1,222 @@
+# Hide low-value currency and disable the drop sound
+Hide
+	BaseType == "Scroll of Wisdom" "Orb of Transmutation" "Orb of Augmentation" "Transmutation Shard" "Regal Shard"
+	DisableDropSound
+
+# Hide small gold stacks
+Hide
+	Class "Stackable Currency"
+	BaseType "Gold"
+	StackSize <= 100
+	DisableDropSound
+
+# Add map icon for currencies and omens, and a larger icon for divs and perfect orbs
+Show
+	Class "Stackable Currency" "Omen"
+	MinimapIcon 2 Grey Circle
+	Continue
+		Show
+			BaseType "Divine Orb" "Perfect"
+			MinimapIcon 1 Orange Diamond
+
+# Always show uniques
+Show
+	Rarity = Unique
+
+# Show items with quality over 15% for salvaging as long as they aren't 4 high (fills inventory too much)
+Show
+	Quality >= 15
+	Height < 4
+# Items with 2 or more sockets
+Show
+	Sockets >= 2
+	Height < 4
+# Has at least 1 socket and some quality
+Show
+	Sockets > 0
+	Quality > 0
+	Height < 4
+
+# We will show rares that take little inventory space. For selling/unenhancing
+Show
+	Rarity >= Rare
+	Width = 1
+	Height = 3
+Show
+	Rarity >= Rare
+	Width = 2
+	Height = 2
+
+# We show magic items with mod tier 3 or higher; can pick up ones that are suitable for alts/selling to campaign players
+Show
+	Rarity == Magic
+	UnidentifiedItemTier >= 3
+# We show rare tems with mod tier 2 or higher
+Show
+	Rarity == Magic
+	UnidentifiedItemTier >= 2
+
+# We will show normal and rare weapons from good bases
+# One handed martial (spears and maces)
+Show
+	BaseType "Structured Hammer" "Flanged Mace" "Molten Hammer" "Strife Pick" "Fortified Hammer" "Marauding Mace" "Akoyan Club" "Massive Spear" "Orichalcum Spear" "Soaring Spear" "Pronged Spear" "Grand Spear" "Spiked Spear" "Guardian Spear" "Akoyan Spear" "Helix Spear"
+	Rarity != Magic
+# Two handed melee (two handed mace, quarterstaves)
+Show
+	BaseType "Guardian Quarterstaff" "Sinister Quarterstaff" "Lunar Quarterstaff" "Striking Quarterstaff" "Bolting Quarterstaff" "Aegis Quarterstaff" "Razor Quarterstaff" "Skullcrusher Quarterstaff" "Dreaming Quarterstaff" "Disintegrating Maul" "Anvil Maul" "Sacred Maul" "Ironwood Greathammer" "Fanatic Greathammer" "Ruination Maul" "Massive Greathammer" "Tawhoan Greatclub"
+	Rarity != Magic
+# Ranged martial (crossbow, bow)
+Show
+	BaseType "Bleak Crossbow" "Stout Crossbow" "Engraved Crossbow" "Flexed Crossbow" "Gemini Crossbow" "Siege Crossbow" "Desolate Crossbow" "Elegant Crossbow" "Militant Bow" "Ironwood Shortbow" "Cavalry Bow" "Guardian Bow" "Gemini Bow" "Fanatic Bow" "Warmonger Bow" "Obliterator Bow"
+	Rarity != Magic
+# All non-magic sceptres, wands, staves
+Show
+	Class == "Sceptres" "Wands" "Staves"
+	Rarity != Magic
+# Talismans
+Show
+	BaseType == "Cruel Talisman" "Spiny Talisman" "Ashbark Talisman" "Fang Talisman" "Fungal Talisman" "Alpha Talisman" "Maji Talisman" "Wildwood Talisman" "Thunder Talisman" "Jade Talisman"
+	Rarity != Magic
+
+# Show wands with any quality
+Show
+	Class "Wands"
+	Quality > 0
+
+# By default, hide all others weapons
+Hide
+	Class "Bows" "Crossbows" "One Hand Maces" "Quarterstaves" "Sceptres" "Spears" "Talismans" "Staves" "Two Hand Maces" "Wands"
+
+# We'll only show body body armour rares and bases that start to drop at level 62
+# But first we'll hide pure EV and EV/Armour bodies; as these aren't used much
+# We'll also hide magic (if it's tiered, it might show due to show rule above)
+Hide
+	Class "Body Armours"
+	BaseEvasion > 0
+	BaseEnergyShield == 0
+Show
+	Class "Body Armours"
+	Rarity != Magic
+	DropLevel >= 62
+# By default, hide all other armours
+Hide
+	Class "Body Armours"
+
+# We'll show boots from l65 up	
+# We will show EV/ES bases and rares with ev >= 91, es >= 35, matching Wanderer Shoes and up
+Show
+	Class "Boots"
+	Rarity != Magic
+	BaseEvasion >= 91
+	BaseEnergyShield >= 35
+# We will show Armour/ES bases and rares with armour >= 100, es >= 35, matching Faithful Leggings and up
+Show
+	Class "Boots"
+	Rarity != Magic
+	BaseArmour >= 100
+	BaseEnergyShield >= 35
+# We will show ES bases with ES >= 63, matching Elaborate Sandals and up
+Show
+	Class "Boots"
+	Rarity != Magic
+	BaseEnergyShield >= 63
+# We will show Armour bases with Armour >= 182, matching Totemic Greaves and up
+Show
+	Class "Boots"
+	Rarity != Magic
+	BaseArmour >= 182
+# Finally, we show magic items with mod tier 3 or higher
+Show
+	Class "Boots"
+	Rarity = Magic
+	UnidentifiedItemTier >= 3
+# By default, hide all other boots
+Hide
+	Class "Boots"
+
+# Same for gloves as for boots
+# We will show EV/ES bases and rares with ev >= 61, es >= 23, matching Utility Wraps and up
+Show
+	Class "Gloves"
+	Rarity != Magic
+	BaseEvasion >= 61
+	BaseEnergyShield >= 23
+# We will show Armour/ES bases and rares with armour >= 67, es >= 23, matching Signet Cuffs and up
+Show
+	Class "Gloves"
+	Rarity != Magic
+	BaseArmour >= 67
+	BaseEnergyShield >= 23
+# We will show ES bases with ES >= 42, matching Adorned Gloves and up
+Show
+	Class "Gloves"
+	Rarity != Magic
+	BaseEnergyShield >= 42
+# We will show Armour bases with Armour >= 122, matching Grand Mitts and up
+Show
+	Class "Gloves"
+	Rarity != Magic
+	BaseArmour >= 122
+# By default, hide all other gloves
+Hide
+	Class "Gloves"
+
+# Off-hands
+# In this style of filtering, we choose what to show/hide based on EV/Armour/Energy Shield on the item
+
+# We will show rare and normal bucklers with ev >= 101, matching Jingling Buckler
+Show
+	Class "Bucklers"
+	Rarity != Magic
+	BaseEvasion >= 101
+
+# We will show rare and normal shields with armour => 152, matching Blacksteel Tower Shield
+Show
+	Class "Shields"
+	Rarity != Magic
+	BaseArmour >= 137
+
+# We will show rare and normal shields with armour >= 74, ES >= 26, matching Deified Crest Shield
+Show
+	Class "Shields"
+	Rarity != Magic
+	BaseArmour >= 84
+	BaseEnergyShield >= 29
+
+# We will show all rare and normal quivers
+Show
+	Class "Quivers"
+	Rarity != Magic
+
+# We will show foci with ES >= 58, matching Druidic Focus
+Show
+	Class "Foci"
+	Rarity != Magic
+	BaseEnergyShield >= 58
+
+# By default, hide all other off-hands
+Hide
+	Class "Quivers" "Shields" "Foci" "Bucklers"
+
+# Helmets
+# Hide any helmet with both evasion and armour; these are not used much, and don't really sell
+# Show all other helmets, implying we show helmets with armour, ES or both.
+# Show helmets with DropLevel 65 or above, matching e.g. Skycrown Tiara
+
+Hide
+	Class "Helmets"
+	BaseEvasion > 0
+	BaseArmour > 0
+Show
+	Class "Helmets"
+	Rarity != Magic
+	DropLevel >= 65
+Hide
+	Class "Helmets"
+
+# By default, hide all life/mana flasks, only show uniques (which we have a rule for at the top) and the ones with quality
+Show
+	Class "Life Flasks" "Mana Flasks"
+	Quality > 0
+Hide
+	Class "Life Flasks" "Mana Flasks"

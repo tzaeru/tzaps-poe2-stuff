@@ -1,0 +1,38 @@
+The Path of Exile 2 item filter keywords are officially listed here: https://www.pathofexile.com/item-filter/about
+
+This repo contains the filters I made for my own use as well as some notes about writing filters.
+
+The filters themselves are fairly basic. The "early maps" shows white bases for drop level 62+, tiered magic items, rare items that take little inventory space, and hides low stacks of currency as well as ordinary transmutation/augmentation orbs.
+
+The "early maps" filter purposefully includes a few different ways of doing the same thing. It is intended to also work as a good, easily understood example of writing item filters.
+
+The "mid maps" is more strict.
+
+## Blocks
+
+Filters are based on a block syntax, where Show/Hide keywords start a block. The block continues until another Show/Hide or the end of the file is hit.
+
+Indentation has no lexical meaning and is ignored.
+
+When a block matches, the checking is terminated there and next blocks have no impact for that item, unless 'Continue' was specified in the matching block.
+
+## Continue
+
+The 'Continue' keyword essentially stores the result of the current matching block (that is, whether to show or hide the item) and then, instead of terminating there, continues down the chain of blocks.
+
+Worth noting that it's not only the next block that would be checked, but the check is continued until a matching block is found or until the end of file is hit.
+
+Blocks can be thought of as ending with an implicit "Break" or "Abort", which `Continue` overrides.
+
+## Checking for equality
+
+By default, the equality check is a fuzzy match.
+
+A mistake I immediately made was assuming that it was a strict match. So I wrote:
+
+BaseType "Staves"
+    ...
+
+But this matches 'Quarterstaves' as well. For strict matching, use `==`:
+
+BaseType == "Staves"
